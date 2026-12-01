@@ -1,0 +1,71 @@
+// Consent notice for Google Analytics (ADR 0001). Both choices look the same on purpose.
+.consent {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  .consent__inner {
+    max-width: 640px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: $white;
+    color: $text-color;
+    box-shadow: 0 8px 32px rgba(17, 14, 56, 0.25);
+  }
+
+  .consent__title {
+    margin: 0 0 8px;
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .consent__text {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.5;
+
+    a {
+      color: $text-color;
+      text-decoration: underline;
+    }
+  }
+
+  .consent__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .consent__button {
+    flex: 1 1 140px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: $dark;
+    color: $white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid $primary-color;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.footer_nav__button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}

@@ -18,7 +18,6 @@ csp:
   script_src:
     - "'self'"
     - "'unsafe-inline'"  # Required for inline scripts
-    - "unpkg.com"  # PhotoSwipe, Ionicons
     - "www.googletagmanager.com"  # Google Tag Manager
     - "www.google-analytics.com"  # Google Analytics
     - "*.disqus.com"  # Disqus comments (optional)
@@ -27,14 +26,10 @@ csp:
   style_src:
     - "'self'"
     - "'unsafe-inline'"  # Required for inline styles
-    - "fonts.googleapis.com"  # Google Fonts CSS
-    - "unpkg.com"  # PhotoSwipe, Ionicons CSS
 
   # Font sources
   font_src:
     - "'self'"
-    - "fonts.gstatic.com"  # Google Fonts files
-    - "unpkg.com"  # Ionicons font files
 
   # Image sources
   img_src:
@@ -80,17 +75,8 @@ permissions_policy:
 # This section documents all external resources used by the site
 # Update this when adding new external dependencies
 external_resources:
-  - domain: "fonts.googleapis.com"
-    usage: "Google Fonts CSS"
-    required_for: "Typography"
-  - domain: "fonts.gstatic.com"
-    usage: "Google Fonts files"
-    required_for: "Typography"
-  - domain: "unpkg.com"
-    usage: "Ionicons CSS/fonts, PhotoSwipe library"
-    required_for: "Icons and image lightbox"
   - domain: "www.googletagmanager.com"
-    usage: "Google Tag Manager"
+    usage: "Google Tag Manager, only after consent (docs/adr/0001)"
     required_for: "Analytics"
   - domain: "www.google-analytics.com"
     usage: "Google Analytics tracking"

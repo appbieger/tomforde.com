@@ -1,0 +1,26 @@
+name: Pages
+
+# Builds, checks, and deploys the site through the shared appbieger web-kit workflow.
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    uses: appbieger/web-kit/.github/workflows/pages.yml@main
+    with:
+      type: jekyll
+      source: site
+      ruby-version: "3.1"
+      prepare-command: npm run images:add-dimensions || true
+      kit-ref: main

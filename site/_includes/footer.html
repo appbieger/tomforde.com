@@ -12,6 +12,11 @@
             <a href="{{ item.url | relative_url }}" class="footer_nav__link">{{ item.title }}</a>
           </li>
           {% endfor %}
+          {%- if site.data.general_settings.google-analytics %}
+          <li class="footer_nav__item">
+            <button type="button" class="footer_nav__link footer_nav__button" data-consent-settings>Cookie-Einstellungen</button>
+          </li>
+          {%- endif %}
         </ul>
 
         {%- comment -%} [year] wird durch das Build-Jahr ersetzt {%- endcomment -%}
