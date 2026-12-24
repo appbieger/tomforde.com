@@ -50,6 +50,16 @@ npm run images:stella
 
 Dies fügt Dimensionen zu Dateinamen hinzu (z.B. `bild_1920x1080.jpeg`), damit PhotoSwipe die korrekten Aspect Ratios anzeigt.
 
+### Vorschaubilder erzeugen
+
+Nach dem Hinzufügen neuer Bilder (und nach dem Schritt oben) kleine WebP-Vorschaubilder erzeugen und mit committen:
+
+```bash
+npm run images:thumbs
+```
+
+Sie landen in `site/thumbs/`. Fehlt eines, zeigt die Seite automatisch das Original.
+
 ### Galerie-Beschreibungen
 
 Beschreibungen für Galerie-Bilder werden in `site/_data/gallery_captions.yml` gepflegt:

@@ -1,0 +1,9 @@
+{%- comment -%}
+  Setzt thumb_url auf das Vorschaubild oder, falls keins existiert, auf das Original.
+  Params: src (z. B. /images/luna.jpg), width (800 oder 1600)
+  Neue Vorschaubilder: npm run images:thumbs
+{%- endcomment -%}
+{%- assign thumb_dir = '/thumbs/' | append: include.width | append: '/' -%}
+{%- assign thumb_path = include.src | replace_first: '/images/', thumb_dir | append: '.webp' -%}
+{%- assign thumb_file = site.static_files | where: 'path', thumb_path | first -%}
+{%- if thumb_file -%}{%- assign thumb_url = thumb_path -%}{%- else -%}{%- assign thumb_url = include.src -%}{%- endif -%}

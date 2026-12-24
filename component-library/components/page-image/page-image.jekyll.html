@@ -1,9 +1,11 @@
 {% assign c = "c-page-image" %}
+{% bookshop_include thumb src=include.image width=800 %}{% assign image_small = thumb_url %}
+{% bookshop_include thumb src=include.image width=1600 %}{% assign image_large = thumb_url %}
 <div class="container">
   <div class="row">
     <div class="col col-12">
       <div class="{{c}} animate">
-        <img loading="lazy" src="{{ include.image }}" alt="{{ include.image_alt }}">
+        <img fetchpriority="high" src="{{ image_large }}"{% if image_small != image_large %} srcset="{{ image_small }} 800w, {{ image_large }} 1600w" sizes="(max-width: 1200px) 100vw, 1180px"{% endif %} alt="{{ include.image_alt }}">
       </div>
     </div>
   </div>

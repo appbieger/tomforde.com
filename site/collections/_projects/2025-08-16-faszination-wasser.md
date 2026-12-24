@@ -20,7 +20,7 @@ Dann kamen neue Abenteuer: **Surfen auf Bali**, **Jetski in Dubai**, **Kajakfahr
 
 > „Ein Taucher, der nicht taucht, taucht nix!“
 
-![Grundrissentwurf STELLA](/images/faszination-wasser.jpeg){: width="3420" height="1891"}
+![Laptop am Ufer mit Blick auf die Elbe](/thumbs/1600/faszination-wasser.jpeg.webp){: width="1600" height="1200" loading="lazy"}
 
 ### Arbeiten, wo andere Urlaub machen
 Inzwischen ist das Wasser auch Teil meines Alltags geworden.  

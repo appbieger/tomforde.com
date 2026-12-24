@@ -17,6 +17,7 @@
     "format:check": "prettier --check .",
     "images:add-dimensions": "node scripts/add-image-dimensions.js",
     "images:stella": "node scripts/add-image-dimensions.js site/images/stella",
+    "images:thumbs": "node scripts/create-thumbnails.js",
     "images:optimize": "node scripts/optimize-images.js",
     "images:optimize-all": "node scripts/optimize-images.js site/images"
   },

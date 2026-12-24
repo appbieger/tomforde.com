@@ -1,5 +1,6 @@
 <!-- begin hero -->
 {% assign c = "c-hero" %}
+{% bookshop_include thumb src=include.image width=800 %}{% assign hero_image = thumb_url %}
 <section class="{{c}} animate">
   <div class="container">
     <div class="row">
@@ -19,7 +20,7 @@
 
           <div class="{{c}}__right">
             <div class="{{c}}__image">
-              <img loading="lazy" src="{{ include.image }}" alt="{{ include.image_alt }}">
+              <img fetchpriority="high" src="{{ hero_image }}" alt="{{ include.image_alt }}">
             </div>
           </div>
 

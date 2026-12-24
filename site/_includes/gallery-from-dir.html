@@ -64,12 +64,14 @@
     {%- comment -%} Hole Beschreibung aus Data-Datei {%- endcomment -%}
     {%- assign description = captions[base_name] -%}
 
+    {% bookshop_include thumb src=image.path width=800 %}{% assign gallery_thumb = thumb_url %}
+
     <a href="{{ image.path }}" data-pswp-width="{{ width }}" data-pswp-height="{{ height }}">
       {%- comment -%}
         width/height nur setzen, wenn sie wirklich aus dem Dateinamen stammen - sonst
         würde der Browser mit den Default-Werten ein falsches Seitenverhältnis reservieren
       {%- endcomment -%}
-      <img src="{{ image.path }}" alt="{{ base_name | replace: '-', ' ' | replace: '_', ' ' }}" loading="lazy"{% if has_dimensions %} width="{{ width }}" height="{{ height }}"{% endif %}>
+      <img src="{{ gallery_thumb }}" alt="{{ base_name | replace: '-', ' ' | replace: '_', ' ' }}" loading="lazy"{% if has_dimensions %} width="{{ width }}" height="{{ height }}"{% endif %}>
       {%- if description and description != '' -%}
         <span class="pswp-caption-content" style="display:none;">{{ description }}</span>
       {%- endif -%}
