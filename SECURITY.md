@@ -33,9 +33,9 @@ CSP controls which resources (scripts, styles, images, etc.) can be loaded and e
 **Current Policy:**
 ```
 default-src 'self';
-script-src 'self' 'unsafe-inline' unpkg.com *.disqus.com;
-style-src 'self' 'unsafe-inline' fonts.googleapis.com unpkg.com;
-font-src 'self' fonts.gstatic.com;
+script-src 'self' 'unsafe-inline' *.disqus.com;
+style-src 'self' 'unsafe-inline';
+font-src 'self';
 img-src 'self' data: https:;
 connect-src 'self' formspree.io;
 frame-ancestors 'self'
@@ -46,9 +46,9 @@ frame-ancestors 'self'
 | Directive | Value | Purpose |
 |-----------|-------|---------|
 | `default-src` | `'self'` | Default policy: only same-origin resources |
-| `script-src` | `'self' 'unsafe-inline' unpkg.com ...` | JavaScript sources (includes Disqus) |
-| `style-src` | `'self' 'unsafe-inline' fonts.googleapis.com unpkg.com` | CSS sources (includes Google Fonts) |
-| `font-src` | `'self' fonts.gstatic.com` | Font file sources |
+| `script-src` | `'self' 'unsafe-inline' ...` | JavaScript sources (includes Disqus) |
+| `style-src` | `'self' 'unsafe-inline'` | CSS sources |
+| `font-src` | `'self'` | Font file sources |
 | `img-src` | `'self' data: https:` | Image sources (allows all HTTPS images) |
 | `connect-src` | `'self' formspree.io` | AJAX/fetch/WebSocket destinations |
 | `frame-ancestors` | `'self'` | Clickjacking protection (may not work in meta tag) |
@@ -110,8 +110,7 @@ csp:
   script_src:
     - "'self'"
     - "'unsafe-inline'"
-    - "unpkg.com"
-    - "www.googletagmanager.com"
+    - "*.disqus.com"
     # ... more sources
 ```
 
@@ -142,7 +141,6 @@ csp:
   script_src:
     - "'self'"
     - "'unsafe-inline'"
-    - "unpkg.com"
     - "example.com"  # ← Add your new domain here
 ```
 
@@ -277,9 +275,6 @@ The following external domains are currently whitelisted:
 
 | Domain | Purpose | CSP Directives |
 |--------|---------|----------------|
-| `fonts.googleapis.com` | Google Fonts CSS | `style-src` |
-| `fonts.gstatic.com` | Google Fonts files | `font-src` |
-| `unpkg.com` | Ionicons, PhotoSwipe CDN | `script-src`, `style-src` |
 | `formspree.io` | Contact form backend | `connect-src` |
 | `*.disqus.com` | Disqus comments (optional) | `script-src` |
 
