@@ -130,11 +130,8 @@
 	&__btn {
 		display: flex;
 		align-items: center;
+		gap: 12px 8px;
 		margin-top: 40px;
-
-		.cta-button {
-			margin-right: 8px;
-		}
 
 		.works-button {
 			&:hover {
@@ -164,10 +161,19 @@
 		}
 
 		@media only screen and (max-width: $desktop) {
+			flex-wrap: wrap;
 			margin-top: 32px;
+
+			.cta-button,
+			.works-button {
+				flex-shrink: 0;
+			}
 		}
 
 		@media only screen and (max-width: $mobile) {
+			flex-direction: column;
+			align-items: stretch;
+
 			.cta-button,
 			.works-button {
 				font-size: 15px;

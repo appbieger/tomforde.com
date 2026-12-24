@@ -19,8 +19,6 @@ csp:
     - "'self'"
     - "'unsafe-inline'"  # Required for inline scripts
     - "unpkg.com"  # PhotoSwipe, Ionicons
-    - "www.googletagmanager.com"  # Google Tag Manager
-    - "www.google-analytics.com"  # Google Analytics
     - "*.disqus.com"  # Disqus comments (optional)
 
   # CSS/Stylesheet sources
@@ -45,7 +43,6 @@ csp:
   # AJAX/Fetch/WebSocket sources
   connect_src:
     - "'self'"
-    - "www.google-analytics.com"  # Analytics beacons
     - "formspree.io"  # Contact form submission
 
   # Clickjacking protection (may not work in meta tags - requires HTTP header)
@@ -89,12 +86,6 @@ external_resources:
   - domain: "unpkg.com"
     usage: "Ionicons CSS/fonts, PhotoSwipe library"
     required_for: "Icons and image lightbox"
-  - domain: "www.googletagmanager.com"
-    usage: "Google Tag Manager"
-    required_for: "Analytics"
-  - domain: "www.google-analytics.com"
-    usage: "Google Analytics tracking"
-    required_for: "Site analytics"
   - domain: "formspree.io"
     usage: "Contact form backend"
     required_for: "Contact form submissions"

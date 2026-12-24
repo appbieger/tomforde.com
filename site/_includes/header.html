@@ -14,14 +14,14 @@
           </a>
         </div>
 
-        <nav class="main-nav">
+        <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
           <div class="main-nav__box">
 
-            <div class="nav__icon-close">
-              <i class="ion ion-md-close"></i>
-            </div>
+            <button type="button" class="nav__icon-close" aria-label="Menü schließen">
+              <i class="ion ion-md-close" aria-hidden="true"></i>
+            </button>
 
-            <div class="nav__title">Menu</div>
+            <div class="nav__title">Menü</div>
 
               <ul class="nav__list list-reset">
 
@@ -49,9 +49,9 @@
           {% bookshop_include social-link %}
         </nav>
 
-        <div class="nav-button">
-          <i class="nav__icon nav__icon-menu ion ion-md-menu"></i>
-        </div>
+        <button type="button" class="nav-button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="main-nav">
+          <i class="nav__icon nav__icon-menu ion ion-md-menu" aria-hidden="true"></i>
+        </button>
 
       </div>
     </div>

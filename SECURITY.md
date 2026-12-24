@@ -33,11 +33,11 @@ CSP controls which resources (scripts, styles, images, etc.) can be loaded and e
 **Current Policy:**
 ```
 default-src 'self';
-script-src 'self' 'unsafe-inline' unpkg.com www.googletagmanager.com www.google-analytics.com *.disqus.com;
+script-src 'self' 'unsafe-inline' unpkg.com *.disqus.com;
 style-src 'self' 'unsafe-inline' fonts.googleapis.com unpkg.com;
 font-src 'self' fonts.gstatic.com;
 img-src 'self' data: https:;
-connect-src 'self' www.google-analytics.com formspree.io;
+connect-src 'self' formspree.io;
 frame-ancestors 'self'
 ```
 
@@ -46,11 +46,11 @@ frame-ancestors 'self'
 | Directive | Value | Purpose |
 |-----------|-------|---------|
 | `default-src` | `'self'` | Default policy: only same-origin resources |
-| `script-src` | `'self' 'unsafe-inline' unpkg.com ...` | JavaScript sources (includes Google Analytics, Disqus) |
+| `script-src` | `'self' 'unsafe-inline' unpkg.com ...` | JavaScript sources (includes Disqus) |
 | `style-src` | `'self' 'unsafe-inline' fonts.googleapis.com unpkg.com` | CSS sources (includes Google Fonts) |
 | `font-src` | `'self' fonts.gstatic.com` | Font file sources |
 | `img-src` | `'self' data: https:` | Image sources (allows all HTTPS images) |
-| `connect-src` | `'self' www.google-analytics.com formspree.io` | AJAX/fetch/WebSocket destinations |
+| `connect-src` | `'self' formspree.io` | AJAX/fetch/WebSocket destinations |
 | `frame-ancestors` | `'self'` | Clickjacking protection (may not work in meta tag) |
 
 **Security Notes:**
@@ -242,19 +242,6 @@ Refused to load script from 'https://example.com/script.js' because it violates 
    ```
 5. If it works with CSP disabled, the issue is CSP configuration
 
-### Google Analytics Not Tracking
-
-**Required Domains:**
-```yaml
-script_src:
-  - "www.googletagmanager.com"
-  - "www.google-analytics.com"
-connect_src:
-  - "www.google-analytics.com"
-img_src:
-  - "https:"  # For analytics beacons
-```
-
 ### Formspree Contact Form Failing
 
 **Required Domain:**
@@ -293,8 +280,6 @@ The following external domains are currently whitelisted:
 | `fonts.googleapis.com` | Google Fonts CSS | `style-src` |
 | `fonts.gstatic.com` | Google Fonts files | `font-src` |
 | `unpkg.com` | Ionicons, PhotoSwipe CDN | `script-src`, `style-src` |
-| `www.googletagmanager.com` | Google Tag Manager | `script-src` |
-| `www.google-analytics.com` | Google Analytics | `script-src`, `connect-src` |
 | `formspree.io` | Contact form backend | `connect-src` |
 | `*.disqus.com` | Disqus comments (optional) | `script-src` |
 

@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Menu
   ======================= */
   const body = document.querySelector('body'),
-    menuOpenIcon = document.querySelector('.nav__icon-menu'),
+    menuOpenIcon = document.querySelector('.nav-button'),
     menuCloseIcon = document.querySelector('.nav__icon-close'),
     menuList = document.querySelector('.main-nav');
 
@@ -19,11 +19,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function menuOpen() {
     menuList.classList.add('is-open');
+    menuOpenIcon.setAttribute('aria-expanded', 'true');
+    menuCloseIcon.focus();
   }
 
   function menuClose() {
     menuList.classList.remove('is-open');
+    menuOpenIcon.setAttribute('aria-expanded', 'false');
+    menuOpenIcon.focus();
   }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuList.classList.contains('is-open')) {
+      menuClose();
+    }
+  });
 
   /* =======================
   // Animation Load Page

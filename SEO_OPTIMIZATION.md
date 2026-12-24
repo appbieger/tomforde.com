@@ -312,17 +312,7 @@ linkedin: DeinLinkedInUsername
 
 ---
 
-## 📊 Monitoring & Analytics
-
-### Google Analytics 4
-✅ Bereits eingerichtet: `G-05SK2CNMCN`
-
-**Wichtige Metriken:**
-- Organische Suchanfragen
-- Top-Keywords
-- Beliebteste Seiten
-- Absprungrate
-- Verweildauer
+## 📊 Monitoring
 
 ### Google Search Console
 **Nach 1-2 Wochen verfügbar:**
@@ -360,7 +350,6 @@ linkedin: DeinLinkedInUsername
 
 ### Kostenlose SEO-Tools:
 - **Google Search Console:** https://search.google.com/search-console
-- **Google Analytics:** https://analytics.google.com
 - **PageSpeed Insights:** https://pagespeed.web.dev
 - **Google Rich Results Test:** https://search.google.com/test/rich-results
 - **Structured Data Testing Tool:** https://validator.schema.org

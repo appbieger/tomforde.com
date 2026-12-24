@@ -8,6 +8,7 @@ html {
 }
 
 body {
+  overflow-wrap: break-word; // lange Links duerfen umbrechen, statt die Seite zu verbreitern
   font-family: $base-font-family;
   font-size: $base-font-size;
   line-height: $base-line-height;
